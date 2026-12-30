@@ -199,7 +199,7 @@ function WirdCard({page:e,done:t,extras:n,isCounted:r,onBase:l,onExtra:o,stopFor
       mine.length>0?u.jsx("button",{type:"button",className:"wd-mclear",onClick:function(){onClear()},children:"شيل الكل"}):null
     ]}),
     u.jsxs("div",{className:"wd-shot",children:[
-      u.jsx("div",{className:"wd-fig",ref:imgR,onTouchStart:function(ev){var t=ev.touches[0];sw0.current={x:t.clientX,y:t.clientY,moved:!1};if(imgR.current){imgR.current.style.transition="none"}},
+      u.jsx("div",{className:"wd-fig",onTouchStart:function(ev){var t=ev.touches[0];sw0.current={x:t.clientX,y:t.clientY,moved:!1};if(imgR.current){imgR.current.style.transition="none"}},
       onTouchMove:function(ev){var s0=sw0.current;if(!s0||!imgR.current)return;var t=ev.touches[0],dx=t.clientX-s0.x,dy=t.clientY-s0.y;
         if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>12){s0.vertical=!0}
         if(s0.vertical)return;
@@ -212,6 +212,7 @@ function WirdCard({page:e,done:t,extras:n,isCounted:r,onBase:l,onExtra:o,stopFor
         if(el){el.style.transition="transform .26s cubic-bezier(.22,.61,.36,1),opacity .2s ease";el.style.transform="translateX(0)";el.style.opacity="1"}
         if(s0.vertical||Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.4)return;
         if(dx>0&&f<ut)setPin(f+1);else if(dx<0&&f>1)setPin(f-1)},children:u.jsx("img",{
+        ref:imgR,
         src:"https://yousef-ali79.github.io/wird/mushaf/"+f+".jpg",
         alt:"صفحة "+Q(f)+" من المصحف",
         loading:"lazy",decoding:"async"
