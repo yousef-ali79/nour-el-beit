@@ -191,3 +191,153 @@
 .ember-name[data-on]{
   opacity:1;
 }
+
+/* --- تعديل الاسم: قلم على شباكك إنت، وتحويل الشريحة نفسها لخانة كتابة --- */
+.pen-btn{
+  pointer-events:auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:22px;
+  height:22px;
+  margin-inline-start:6px;
+  padding:0;
+  border:1px solid #ffc67066;
+  border-radius:50%;
+  background:linear-gradient(180deg,#ffc6702e,#ffc67012);
+  color:#ffd79b;
+  box-shadow:0 1px 0 #ffffff14 inset;
+  vertical-align:-4px;
+  cursor:pointer;
+  transition:transform .12s ease,background-color .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.pen-btn svg{
+  width:11px;
+  height:11px;
+  display:block;
+}
+.pen-btn:active{
+  transform:scale(.92);
+}
+.ember-name[data-mine]{
+  border-color:#ffc6705c;
+  background:#161c30f2;
+  color:#ffe9c6;
+}
+.ember-name[data-editing]{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:6px;
+  left:0;
+  right:0;
+  top:50%;
+  width:auto;
+  transform:translateY(-50%);
+  padding:5px 6px;
+  border-radius:12px;
+  border-color:#ffc67080;
+  background:#0c1222;
+  box-shadow:0 0 0 3px #ffc67014,0 18px 34px -20px #000000f2;
+  opacity:1;
+  pointer-events:auto;
+  z-index:9;
+  white-space:normal;
+  line-height:1.2;
+}
+.pen-input{
+  width:100%;
+  min-width:0;
+  padding:3px 9px;
+  border:1px solid #ffffff1f;
+  border-radius:8px;
+  background:#ffffff0d;
+  color:#f6ecdc;
+  font-family:inherit;
+  font-size:16px;
+  line-height:1.25;
+  letter-spacing:normal;
+  outline:none;
+  pointer-events:auto;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.pen-input::placeholder{
+  color:#8b93b5;
+}
+.pen-input::selection{
+  background:#ffc67040;
+  color:#fff6e6;
+}
+.pen-ok,.pen-no{
+  flex:none;
+  pointer-events:auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  padding:0;
+  border-radius:9px;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:700;
+  line-height:1;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease;
+}
+.pen-ok{
+  border:0;
+  background:linear-gradient(180deg,#ffd79b,#ffb457);
+  color:#241606;
+  box-shadow:0 6px 14px -8px #ffb457cc;
+}
+.pen-no{
+  border:1px solid #ffffff1f;
+  background:#ffffff0a;
+  color:#a9a2b8;
+}
+.pen-ok:active,.pen-no:active{
+  transform:scale(.94);
+}
+.pen-err{
+  grid-column:1 / -1;
+  margin:0;
+  font-size:10.5px;
+  line-height:1.6;
+  letter-spacing:normal;
+  color:#ff9d8a;
+  text-align:start;
+}
+.pen-err:empty{
+  display:none;
+}
+.pen-saved{
+  margin-inline-start:5px;
+  font-size:11px;
+  color:#7ee0a8;
+  animation:pen-pop .22s ease both;
+}
+@keyframes pen-pop{
+  from{opacity:0;transform:scale(.7)}
+  to{opacity:1;transform:scale(1)}
+}
+.ember-name.pen-bad{
+  border-color:#ff8a7a99;
+  animation:pen-shake .36s ease both;
+}
+.ember-name[data-editing].pen-bad{
+  animation:pen-shake-e .36s ease both;
+}
+@keyframes pen-shake-e{
+  0%,100%{transform:translateY(-50%)}
+  25%{transform:translateY(-50%) translateX(-4px)}
+  75%{transform:translateY(-50%) translateX(4px)}
+}
+@keyframes pen-shake{
+  0%,100%{transform:translateX(-50%)}
+  25%{transform:translateX(calc(-50% - 4px))}
+  75%{transform:translateX(calc(-50% + 4px))}
+}
