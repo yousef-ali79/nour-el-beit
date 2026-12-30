@@ -364,10 +364,12 @@
 .wd-more[disabled] span{color:#a89fb6}
 
 /* --- ورد يومي: العلامات ورف الباقي واختيار الآية --- */
-.wd-marks{display:flex;align-items:center;gap:6px;margin:0 0 10px;padding:7px 9px;border-radius:12px;
+.wd-marks{display:flex;align-items:center;justify-content:flex-start;gap:6px;margin:0 0 10px;padding:7px 9px;border-radius:12px;
   border:1px solid #ffc67047;background:#ffc67014}
 .wd-marks-l{font-size:10.5px;color:#ffd79bcc;flex:none}
-.wd-marks-list{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.wd-marks-list{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto;min-width:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%)}
 .wd-marks-list::-webkit-scrollbar{display:none}
 .wd-mchip{flex:none;padding:4px 9px;border-radius:999px;border:1px solid #ffc67073;background:#ffc6701f;
   color:#ffe4b6;font-family:inherit;font-size:10.5px;font-weight:600;letter-spacing:0;cursor:pointer;
@@ -392,7 +394,9 @@
 .wd-pick{display:flex;align-items:center;gap:6px;margin:11px 0 0;padding:6px 8px;border-radius:12px;
   border:1px solid #ffffff14;background:#ffffff08}
 .wd-pick-l{flex:none;font-size:10px;color:#8d8598;letter-spacing:0}
-.wd-pick-row{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:1px 0}
+.wd-pick-row{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:1px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9px,#000 calc(100% - 9px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 9px,#000 calc(100% - 9px),transparent 100%)}
 .wd-pick-row::-webkit-scrollbar{display:none}
 .wd-achip{flex:none;min-width:26px;padding:5px 7px;border-radius:9px;border:1px solid #ffffff1f;
   background:#ffffff0a;color:#cdc5d6;font-family:inherit;font-size:11px;font-weight:600;letter-spacing:0;
