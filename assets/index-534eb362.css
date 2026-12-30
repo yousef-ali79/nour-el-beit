@@ -521,11 +521,15 @@
 /* undo affordance after a mark */
 .undo-chip{position:fixed;left:50%;transform:translateX(-50%);z-index:80;padding:8px 18px;border-radius:999px;border:1px solid #ffc6708c;background:linear-gradient(180deg,#2a2440f7,#171a30f7);color:#ffe4b6;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;box-shadow:0 10px 26px -12px #000,0 0 18px -8px #ffc67059;animation:undoIn .18s ease-out both}
 @keyframes undoIn{0%{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
-.extra-rm{position:absolute;top:100%;right:0;margin-top:5px;padding:2px 0;border:0;background:none;text-align:end;color:#ffd79ba8;font-family:inherit;font-size:11px;line-height:1.6;cursor:pointer;text-decoration:underline dotted #ffc67059;text-underline-offset:3px;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.extra-line{display:flex;justify-content:flex-end;margin-top:6px}
+.extra-rm{display:inline-block;padding:3px 2px;border:0;background:none;color:#ffd79ba8;font-family:inherit;font-size:11px;line-height:1.6;cursor:pointer;text-decoration:underline dotted #ffc67059;text-underline-offset:3px;-webkit-tap-highlight-color:transparent;white-space:nowrap}
 .extra-rm:active{background:#ffc6701f}
 /* undo chip lives in its own reserved row at the top of the panel */
-.undo-slot{display:flex;align-items:center;justify-content:center;min-height:40px;margin:-2px 0 6px}
+
 .undo-slot .undo-chip{position:static;transform:none;animation:none}
 .undo-chip.undo-fixed{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80}
-.pop .acts{padding-bottom:20px}
-.extra-row{position:relative;padding-bottom:4px;margin-bottom:34px}
+.pop .acts{padding-bottom:18px}
+.pop .acts .undo-chip{margin-top:10px;align-self:center}
+.extra-row{margin-top:9px}
+/* the undo row is a sibling of the panel body, so the sheet grows to fit it */
+.pop .acts .undo-chip{position:static;transform:none;animation:none;display:block;margin:10px auto 2px}
