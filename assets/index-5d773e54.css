@@ -435,3 +435,14 @@
 .wd-odot[data-me]{background:#ffc6701f;border-radius:7px;padding:2px 3px;margin:-1px -1px}
 .wd-odot[data-me] b{color:#ffd79b}
 .wd-odot[data-me] i{box-shadow:0 0 0 2px #ffc67059}
+.wd-mchip{display:inline-flex;align-items:center;gap:5px}
+.wd-marks[data-ed] .wd-mchip{border-color:#ff8a7a8c;background:#ff8a7a1f;color:#ffd0c8}
+.wd-mchip-x{font-style:normal;font-size:12px;line-height:1;color:#ff9d8a;font-weight:700}
+.wd-mclear-all{color:#ff9d8a}
+.wd-achip[data-flash]{animation:wd-flash 1.4s ease both}
+@keyframes wd-flash{
+  0%{box-shadow:0 0 0 0 #ffc67000;border-color:#ffc670}
+  18%{box-shadow:0 0 0 3px #ffc67059;border-color:#ffc670}
+  70%{box-shadow:0 0 0 2px #ffc67033;border-color:#ffc670b3}
+  100%{box-shadow:0 0 0 0 #ffc67000}
+}
