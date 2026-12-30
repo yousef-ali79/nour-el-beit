@@ -343,11 +343,12 @@
 }
 
 /* --- ورد يومي: كارت واحد بدل القارئ --- */
-.qpanel .wd-card{padding:13px 12px 15px}
+.qpanel .wd-card{padding:13px 12px 15px;position:relative}
+.wd-fig img{will-change:transform}
 .wd-h{margin:0 0 11px;font-family:var(--bayt-display);font-size:18px;line-height:1.5;font-weight:400;letter-spacing:0;text-align:center;color:#f2ebdf}
 .wd-h b{font-weight:400;color:#ffd79b}
 .wd-h i{font-style:normal;color:#ffd79b}
-.wd-fig{position:relative;aspect-ratio:486/692;border-radius:14px;overflow:hidden;border:1px solid #ffc6702e;background:#0a0e1c;box-shadow:0 10px 26px -18px #000,inset 0 0 0 1px #00000059}
+.wd-fig{flex:1;min-width:0;position:relative;aspect-ratio:486/692;border-radius:14px;overflow:hidden;border:1px solid #ffc6702e;background:#0a0e1c;box-shadow:0 10px 26px -18px #000,inset 0 0 0 1px #00000059}
 .wd-fig img{display:block;width:100%;height:100%;object-fit:cover}
 .wd-done{display:block;width:100%;margin:13px 0 0;padding:13px 10px;border:0;border-radius:14px;
   background:linear-gradient(180deg,#ffd79b,#ffb457);color:#2a1a06;font-family:inherit;font-size:14.5px;font-weight:700;
@@ -361,3 +362,73 @@
 .wd-more span{color:#ffd79b;font-weight:700;margin-inline-start:3px}
 .wd-more[disabled]{opacity:.38;cursor:default}
 .wd-more[disabled] span{color:#a89fb6}
+
+/* --- ورد يومي: العلامات ورف الباقي واختيار الآية --- */
+.wd-marks{display:flex;align-items:center;gap:6px;margin:0 0 10px;padding:7px 9px;border-radius:12px;
+  border:1px solid #ffc67047;background:#ffc67014}
+.wd-marks-l{font-size:10.5px;color:#ffd79bcc;flex:none}
+.wd-marks-list{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.wd-marks-list::-webkit-scrollbar{display:none}
+.wd-mchip{flex:none;padding:4px 9px;border-radius:999px;border:1px solid #ffc67073;background:#ffc6701f;
+  color:#ffe4b6;font-family:inherit;font-size:10.5px;font-weight:600;letter-spacing:0;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.wd-mchip[data-here]{border-color:#ffc670;background:#ffc67038}
+.wd-mclear{flex:none;padding:4px 8px;border:0;border-radius:999px;background:transparent;color:#a89fb6;
+  font-family:inherit;font-size:10px;letter-spacing:0;cursor:pointer}
+.wd-shot{display:flex;gap:7px;align-items:flex-start}
+.wd-rail{order:-1;flex:none;display:flex;flex-direction:column;gap:5px;width:68px;padding:7px 6px;
+  border-radius:12px;background:#ffffff0a;border:1px solid #ffffff12}
+.wd-rail::-webkit-scrollbar{display:none}
+.wd-odot{display:grid;grid-template-columns:6px minmax(0,1fr);column-gap:4px;align-items:center;line-height:1.2}
+.wd-odot i{width:6px;height:6px;border-radius:50%;background:#ffd79b;box-shadow:0 0 0 2px #ffd79b26}
+.wd-odot b{font-size:6.8px;font-weight:600;color:#e6dccb;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wd-odot[data-token="rose"] i{background:#f08a9a}
+.wd-odot[data-token="sage"] i{background:#8fd0a8}
+.wd-odot[data-token="amber"] i{background:#ffc670}
+.wd-odot[data-token="lilac"] i{background:#b5a3f0}
+.wd-odot[data-token="coral"] i{background:#ff9d8a}
+.wd-odot[data-token="sky"] i{background:#8fc4f0}
+.wd-odot em{grid-column:2;font-style:normal;font-size:6.5px;color:#9a92a8;letter-spacing:0;white-space:nowrap}
+.wd-pick{display:flex;align-items:center;gap:6px;margin:11px 0 0;padding:6px 8px;border-radius:12px;
+  border:1px solid #ffffff14;background:#ffffff08}
+.wd-pick-l{flex:none;font-size:10px;color:#8d8598;letter-spacing:0}
+.wd-pick-row{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:1px 0}
+.wd-pick-row::-webkit-scrollbar{display:none}
+.wd-achip{flex:none;min-width:26px;padding:5px 7px;border-radius:9px;border:1px solid #ffffff1f;
+  background:#ffffff0a;color:#cdc5d6;font-family:inherit;font-size:11px;font-weight:600;letter-spacing:0;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease,color .15s ease}
+.wd-achip[data-on]{border-color:#ffc6708c;background:#ffc6702e;color:#ffe4b6}
+.wd-achip:active{transform:scale(.94)}
+.wd-odot em{font-style:normal;font-size:8px;color:#9a92a8;letter-spacing:0;flex:none}
+
+/* --- ورد يومي: التنقل بين الصفحات والانتقال السريع --- */
+.wd-nav{display:flex;align-items:center;gap:7px;margin:10px 0 0}
+.wd-arrow{flex:none;width:38px;height:34px;border-radius:11px;border:1px solid #ffffff1f;background:#ffffff0a;
+  color:#e6dccb;font-family:inherit;font-size:17px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wd-arrow[disabled]{opacity:.32;cursor:default}
+.wd-page{flex:1;height:34px;border-radius:11px;border:1px solid #ffc67047;background:#ffc67014;color:#ffd79b;
+  font-family:inherit;font-size:11.5px;font-weight:600;letter-spacing:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wd-jump{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;padding:10px;border-radius:14px;
+  border:1px solid #ffc6703d;background:#0b1020fa;box-shadow:0 24px 48px -20px #000000f2}
+.wd-jump-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font-size:11.5px;color:#ffd79b}
+.wd-jump-x{border:0;background:transparent;color:#a89fb6;font-size:12px;cursor:pointer;padding:2px 4px}
+.wd-jump-tabs{display:flex;gap:5px;margin:0 0 9px}
+.wd-jump-tabs button{flex:1;padding:7px 4px;border-radius:9px;border:1px solid #ffffff14;background:transparent;
+  color:#a89fb6;font-family:inherit;font-size:11px;font-weight:600;letter-spacing:0;cursor:pointer}
+.wd-jump-tabs button[data-on]{border-color:#ffc6708c;background:#ffc6702e;color:#ffe4b6}
+.wd-jump-page{display:flex;gap:6px}
+.wd-jump-in{flex:1;min-width:0;padding:8px 10px;border-radius:9px;border:1px solid #ffffff1f;background:#ffffff0d;
+  color:#f6ecdc;font-family:inherit;font-size:14px;letter-spacing:0;outline:none}
+.wd-jump-go{flex:none;padding:8px 16px;border:0;border-radius:9px;background:linear-gradient(180deg,#ffd79b,#ffb457);
+  color:#2a1a06;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:0;cursor:pointer}
+.wd-jump-go[disabled]{opacity:.4}
+.wd-jump-list{max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.wd-jump-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border:0;
+  border-radius:8px;background:transparent;color:#e6dccb;font-family:inherit;font-size:11.5px;letter-spacing:0;cursor:pointer;text-align:start}
+.wd-jump-item:active{background:#ffffff0f}
+.wd-jump-item em{font-style:normal;color:#8d8598;font-size:10px;flex:none}
+.wd-jump-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-height:180px;overflow-y:auto}
+.wd-jump-cell{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:8px;
+  border:1px solid #ffffff14;background:#ffffff08;color:#e6dccb;font-family:inherit;font-size:11px;cursor:pointer}
+.wd-jump-cell em{font-style:normal;font-size:8.5px;color:#8d8598}
+.wd-jump-wait{margin:8px 0;text-align:center;font-size:11px;color:#8d8598}
