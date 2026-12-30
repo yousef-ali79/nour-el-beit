@@ -122,3 +122,72 @@
 .podium-rest .spot-strip{
   width:64px;
 }
+
+/* --- لمحة البيت: سطر رفيع من شبابيك صغيرة، منوّر للي عمل حاجة النهاردة --- */
+.ember-strip{
+  position:relative;
+  margin-top:16px;
+  padding-top:24px;
+}
+.ember-strip:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:10%;
+  right:10%;
+  height:1px;
+  background:linear-gradient(90deg,#ffffff00,#ffffff1f 18%,#ffffff1f 82%,#ffffff00);
+  pointer-events:none;
+}
+.ember-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+}
+.ember-win{
+  flex:1 1 0;
+  min-width:0;
+  max-width:22px;
+  display:block;
+  line-height:0;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.ember-win .mini{
+  width:100%;
+  height:auto;
+  display:block;
+  opacity:.5;
+  transition:opacity .25s ease,filter .25s ease;
+}
+.ember-win[data-lit] .mini{
+  opacity:1;
+  filter:drop-shadow(0 0 5px rgba(255,212,137,.35));
+}
+.ember-win:active .mini{
+  opacity:.85;
+}
+.ember-name{
+  position:absolute;
+  top:1px;
+  left:50%;
+  transform:translateX(-50%);
+  margin:0;
+  padding:0 8px;
+  border-radius:999px;
+  border:1px solid #ffffff14;
+  background:#0b0f1ee6;
+  color:#ffe4b6;
+  font-size:10.5px;
+  line-height:1.7;
+  letter-spacing:normal;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease;
+}
+.ember-name[data-on]{
+  opacity:1;
+}
