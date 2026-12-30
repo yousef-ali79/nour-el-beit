@@ -83,3 +83,42 @@
 .podium-top .spot-streak{
   height:17px;
 }
+
+/* --- شريط الكروت تحت المنصة: شبكة متساوية، كل الأعضاء ظاهرين --- */
+.podium-rest{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:flex-start;
+  gap:16px 10px;
+  margin-top:18px;
+  padding:20px 0 0;
+  position:relative;
+}
+.podium-rest:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:10%;
+  right:10%;
+  height:1px;
+  background:linear-gradient(90deg,#ffffff00,#ffffff1f 18%,#ffffff1f 82%,#ffffff00);
+  pointer-events:none;
+}
+.podium-rest>.spot{
+  flex:0 0 calc((100% - 20px)/3);
+  min-width:0;
+  max-width:none;
+}
+.podium-rest .spot-name{
+  max-width:100%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.podium-rest .spot:after{
+  width:52px;
+}
+.podium-rest .spot-strip{
+  width:64px;
+}
