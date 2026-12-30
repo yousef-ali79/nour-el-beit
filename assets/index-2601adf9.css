@@ -432,3 +432,6 @@
   border:1px solid #ffffff14;background:#ffffff08;color:#e6dccb;font-family:inherit;font-size:11px;cursor:pointer}
 .wd-jump-cell em{font-style:normal;font-size:8.5px;color:#8d8598}
 .wd-jump-wait{margin:8px 0;text-align:center;font-size:11px;color:#8d8598}
+.wd-odot[data-me]{background:#ffc6701f;border-radius:7px;padding:2px 3px;margin:-1px -1px}
+.wd-odot[data-me] b{color:#ffd79b}
+.wd-odot[data-me] i{box-shadow:0 0 0 2px #ffc67059}
