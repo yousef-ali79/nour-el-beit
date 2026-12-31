@@ -1,7 +1,7 @@
 /* نور البيت: the shell stays on the phone so the installed app opens with no
-   network, while a new version of the page is fetched from the network first
-   so a fix reaches everyone the next time they open it. */
-const CACHE = 'nour-el-beit-v7';
+   network, while a new version of the page always comes from the network when
+   there is one, so a fix reaches everyone on the very next open. */
+const CACHE = 'nour-el-beit-v8';
 const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
@@ -15,10 +15,22 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
     event.waitUntil(
-        caches
-            .keys()
-            .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
-            .then(() => self.clients.claim()),
+        (async () => {
+            const keys = await caches.keys();
+            const old = keys.filter((key) => key !== CACHE);
+            await Promise.all(old.map((key) => caches.delete(key)));
+            await self.clients.claim();
+            /* A real upgrade, not a first install: reload the open pages so the
+               new build takes over now instead of after another open. */
+            if (old.length) {
+                const clients = await self.clients.matchAll({ type: 'window' });
+                clients.forEach((client) => {
+                    try {
+                        client.navigate(client.url);
+                    } catch (e) {}
+                });
+            }
+        })(),
     );
 });
 
@@ -28,10 +40,12 @@ self.addEventListener('fetch', (event) => {
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
 
-    /* Opening the page: the network decides, the cache is the fallback. */
+    /* Opening the page: the network decides, never the browser's own cache,
+       so a new index.html is not held back by a ten minute header. The cache
+       is only the offline fallback. */
     if (request.mode === 'navigate') {
         event.respondWith(
-            fetch(request)
+            fetch(request, { cache: 'no-store' })
                 .then((response) => {
                     const copy = response.clone();
                     caches.open(CACHE).then((cache) => cache.put('./', copy));
