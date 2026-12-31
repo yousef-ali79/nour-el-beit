@@ -506,3 +506,4 @@
 .wd-pick-row{overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;margin:0 -2px}
 .wd-pick-row::-webkit-scrollbar{display:none}
 .wd-odot[data-me] b{color:#ffd79b}
+.wd-achip[data-here]{box-shadow:inset 0 0 0 2px #ffd79b;background:#ffc47829}
