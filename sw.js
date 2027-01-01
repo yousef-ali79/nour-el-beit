@@ -1,7 +1,7 @@
 /* نور البيت: the shell stays on the phone so the installed app opens with no
    network, while a new version of the page always comes from the network when
    there is one, so a fix reaches everyone on the very next open. */
-const CACHE = 'nour-el-beit-v8';
+const CACHE = 'nour-el-beit-v9';
 const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
