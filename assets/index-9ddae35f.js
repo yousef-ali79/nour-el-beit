@@ -77,6 +77,7 @@ Error generating stack: `+l.message+`
    the top. */
 (function () {
   var mem = {};
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
   window.__wrTabSwitch = function (next, cur, go) {
     try {
       if (next === cur) {
@@ -86,9 +87,14 @@ Error generating stack: `+l.message+`
       }
       mem[cur] = Math.max(0, Math.round(window.scrollY));
       go();
-      var y = mem[next] || 0;
-      window.scrollTo(0, y);
-      requestAnimationFrame(function () { window.scrollTo(0, mem[next] || 0); });
+      var y = mem[next] || 0, n = 0;
+      (function lock() {
+        window.scrollTo(0, y);
+        if (n++ < 6) requestAnimationFrame(lock);
+      })();
+      setTimeout(function () {
+        if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+      }, 170);
     } catch (e) { try { go(); } catch (_) {} }
   };
 })();
